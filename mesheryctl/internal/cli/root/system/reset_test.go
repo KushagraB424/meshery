@@ -63,20 +63,20 @@ func TestResetCmd(t *testing.T) {
 		})
 	}
 	//Removing the files and directory that were created during the test
-	RemoveFileAndDirectory()
+	RemoveFileAndDirectory(t)
 }
 
-func RemoveFileAndDirectory() {
+func RemoveFileAndDirectory(t *testing.T) {
 	// Removing the meshery.yaml file
 	// from the directory
 	removeMesheryYaml := os.Remove("meshery.yaml")
 	if removeMesheryYaml != nil {
-		log.Fatal(removeMesheryYaml)
+		t.Error(removeMesheryYaml)
 	}
 
 	// Removing the .meshery directory
 	removeMesheryHiddenDirectory := os.RemoveAll(".meshery")
 	if removeMesheryHiddenDirectory != nil {
-		log.Fatal(removeMesheryHiddenDirectory)
+		t.Error(removeMesheryHiddenDirectory)
 	}
 }
